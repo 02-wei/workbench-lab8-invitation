@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b091a">
+  <title>邀请函分步绘制器 · Canvas Atelier</title>
+  <link rel="stylesheet" href="invitation.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <div class="brand" aria-label="Canvas Atelier，实验八">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
+            <path d="M12 2.4 21.6 12 12 21.6 2.4 12Z" fill="currentColor"/>
+            <path d="M12 7.1 16.9 12 12 16.9 7.1 12Z" fill="#14112E"/>
+          </svg>
+        </span>
+        <span class="brand-name">CANVAS ATELIER</span>
+        <span class="brand-tag">实验八</span>
+      </div>
+      <div class="topbar-meta" aria-label="技术栈：Canvas 2D 与 DOM 事件">
+        <span class="meta-pulse" aria-hidden="true"></span>
+        <span>Canvas 2D × DOM Events</span>
+        <span class="meta-rule" aria-hidden="true"></span>
+        <span class="meta-lab">LAB 08</span>
+      </div>
+    </header>
+
+    <section class="hero" aria-labelledby="pageTitle">
+      <div class="hero-copyblock">
+        <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>INTERACTIVE STUDY · INVITATION</p>
+        <h1 id="pageTitle">邀请函<span>分步绘制器</span></h1>
+      </div>
+      <p class="hero-note">把一束柔光、一行文字与一帧图像，按顺序写进 Canvas。<br><strong>七个步骤</strong>，见证一封邀请函从空白到完整。</p>
+    </section>
+
+    <main class="workspace">
+      <aside class="steps-panel side-panel" aria-labelledby="stepsTitle">
+        <div class="side-head">
+          <div>
+            <p class="section-kicker">DRAWING PATH</p>
+            <h2 id="stepsTitle">绘制步骤</h2>
+          </div>
+          <div class="progress-count" id="progressCount" aria-label="已完成 0 步，共 7 步">
+            <span class="progress-done" id="progressDone">00</span>
+            <span class="progress-slash">/</span>
+            <span class="progress-total">07</span>
+          </div>
+        </div>
+        <div class="progress-track" aria-hidden="true"><span class="progress-fill" id="progressFill"></span></div>
+
+        <nav class="step-list" aria-label="邀请函的七个绘制步骤">
+          <button type="button" class="step-btn" data-step="1">
+            <span class="step-no">5.1</span>
+            <span class="step-text">
+              <span class="step-name">介绍</span>
+              <span class="step-desc">画布与图层总览</span>
+            </span>
+            <span class="step-check" aria-hidden="true">✓</span>
+          </button>
+          <button type="button" class="step-btn" data-step="2">
+            <span class="step-no">5.2</span>
+            <span class="step-text">
+              <span class="step-name">坐标系</span>
+              <span class="step-desc">网格、刻度与投影</span>
+            </span>
+            <span class="step-check" aria-hidden="true">✓</span>
+          </button>
+          <button type="button" class="step-btn" data-step="3">
+            <span class="step-no">5.3.1</span>
+            <span class="step-text">
+              <span class="step-name">直线</span>
+              <span class="step-desc">时间轴与分割线</span>
+            </span>
+            <span class="step-check" aria-hidden="true">✓</span>
+          </button>
+          <button type="button" class="step-btn" data-step="4">
+            <span class="step-no">5.3.2</span>
+            <span class="step-text">
+              <span class="step-name">矩形</span>
+              <span class="step-desc">卡片、标签与按钮</span>
+            </span>
+            <span class="step-check" aria-hidden="true">✓</span>
+          </button>
+          <button type="button" class="step-btn" data-step="5">
+            <span class="step-no">5.3.3</span>
+            <span class="step-text">
+              <span class="step-name">弧形</span>
+              <span class="step-desc">圆点、头像轮廓与图标</span>
+            </span>
+            <span class="step-check" aria-hidden="true">✓</span>
+          </button>
+          <button type="button" class="step-btn" data-step="6">
+            <span class="step-no">5.3.4</span>
+            <span class="step-text">
+              <span class="step-name">文本</span>
+              <span class="step-desc">标题、议程与 RSVP</span>
+            </span>
+            <span class="step-check" aria-hidden="true">✓</span>
+          </button>
+          <button type="button" class="step-btn" data-step="7">
+            <span class="step-no">5.3.5</span>
+            <span class="step-text">
+              <span class="step-name">图像</span>
+              <span class="step-desc">离屏头像与颗粒纹理</span>
+            </span>
+            <span class="step-check" aria-hidden="true">✓</span>
+          </button>
+        </nav>
+
+        <div class="shortcut-tip">
+          <span class="shortcut-keys" aria-hidden="true"><kbd>←</kbd><kbd>→</kbd></span>
+          <span>方向键也能切换步骤</span>
+        </div>
+      </aside>
+
+      <section class="canvas-column" aria-label="画布预览与步骤控制">
+        <div class="stage-meta">
+          <span class="stage-live"><i class="live-dot" aria-hidden="true"></i>CANVAS PREVIEW</span>
+          <span class="stage-spec">540 × 960 <span>·</span> DPR 2</span>
+        </div>
+
+        <div class="canvas-frame">
+          <div class="canvas-surface">
+            <canvas id="scene" width="1080" height="1920" role="img" aria-label="邀请函绘制画布，当前为空白画布"></canvas>
+            <div class="empty-hint" id="emptyHint">
+              <span class="empty-orbit" aria-hidden="true"><i></i></span>
+              <p class="empty-index">STEP 00 · READY</p>
+              <h2>一张空白，等待落笔</h2>
+              <p class="empty-copy">从左侧选择步骤，或按「下一步」，开始绘制邀请函。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="controls" role="group" aria-label="步骤操作">
+          <button type="button" class="control-btn" id="prevBtn">
+            <span class="control-icon" aria-hidden="true">←</span><span>上一步</span>
+          </button>
+          <button type="button" class="control-btn control-primary" id="nextBtn">
+            <span>下一步</span><span class="control-icon" aria-hidden="true">→</span>
+          </button>
+          <button type="button" class="control-btn" id="allBtn">全部绘制</button>
+          <button type="button" class="control-btn control-ghost" id="resetBtn">清空重来</button>
+        </div>
+        <p class="step-status" id="stepStatus" aria-live="polite">步骤 0 / 7 · 等待开始</p>
+      </section>
+
+      <aside class="inspector side-panel" aria-labelledby="panelTitle">
+        <div class="inspector-topline">
+          <p class="section-kicker">STEP INSPECTOR</p>
+          <span class="panel-index" id="panelIndex">STEP 00</span>
+        </div>
+        <h2 id="panelTitle">一张空白，等待落笔</h2>
+        <p class="panel-summary" id="panelDescription">先认识画布与重绘模型：切换步骤时清空整张画布，再按图层顺序，从第 1 层画到当前层。</p>
+
+        <section class="inspector-section api-section" aria-labelledby="apiTitle">
+          <h3 class="field-label" id="apiTitle">API 标签</h3>
+          <ul class="api-tags" id="apiTags"></ul>
+        </section>
+
+        <section class="inspector-section code-section" aria-labelledby="codeTitle">
+          <h3 class="field-label" id="codeTitle">关键代码</h3>
+          <div class="code-window">
+            <div class="code-head" aria-hidden="true">
+              <span class="code-dots"><i></i><i></i><i></i></span>
+              <span class="code-name">invitation.js</span>
+            </div>
+            <pre class="code-block" tabindex="0" aria-label="当前步骤的关键代码"><code id="codeSample"></code></pre>
+          </div>
+        </section>
+
+        <section class="inspector-section pitfall-section" aria-labelledby="pitfallTitle">
+          <h3 class="field-label" id="pitfallTitle">易错点</h3>
+          <ul class="pitfalls" id="pitfalls"></ul>
+        </section>
+
+        <div class="inspector-foot" aria-hidden="true">
+          <span class="foot-rule"></span>
+          <span>清屏重绘 · 面板联动</span>
+          <span class="foot-rule"></span>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="invitation.js"></script>
+</body>
+</html>
